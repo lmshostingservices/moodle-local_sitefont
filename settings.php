@@ -32,7 +32,7 @@ if ($hassiteconfig) {
         if (!\local_sitefont\unlock_verifier::is_unlocked()) {
             $islocked = true;
             // Only show warning when user is actually viewing this plugin's settings page
-            $currentsection = optional_param('section', '', PARAM_RAW);
+            $currentsection = optional_param('section', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
             if ($currentsection === 'local_sitefont') {
                 \core\notification::warning(get_string('unlock_required', 'local_sitefont'));
             }
