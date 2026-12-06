@@ -52,14 +52,10 @@ class hook_callbacks {
      * @return string HTML to inject into head
      */
     public static function get_font_output(): string {
-        global $PAGE;
-
         // The fonts apply only while the plugin is unlocked for this site (LMS Labs licence).
         if (!unlock_verifier::is_unlocked()) {
             return '';
         }
-        // The plugin's styles.css is scoped to this body class, so a locked site keeps its theme's fonts.
-        $PAGE->add_body_class('local-sitefont');
 
         $font = get_config('local_sitefont', 'font_family');
         if (empty($font)) {
@@ -110,6 +106,8 @@ class hook_callbacks {
         ";
 
         $output .= '<style>' . $css . '</style>' . "\n";
+        $fontsurl = new \moodle_url('/local/sitefont/fonts.css', ['v' => get_config('local_sitefont', 'version')]);
+        $output .= '<link rel="stylesheet" href="' . $fontsurl->out() . '">' . "\n";
 
         return $output;
     }
