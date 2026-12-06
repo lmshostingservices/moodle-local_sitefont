@@ -25,8 +25,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 // Only define the legacy callback if the new hook system doesn't exist.
 // This prevents the deprecation warning in Moodle 4.4+.
 if (!class_exists('\core\hook\output\before_standard_head_html_generation')) {
@@ -40,10 +38,10 @@ if (!class_exists('\core\hook\output\before_standard_head_html_generation')) {
     function local_sitefont_before_standard_html_head() {
         global $CFG;
 
-        // Check if plugin is unlocked
+        // Check if plugin is unlocked.
         if (class_exists('\local_sitefont\unlock_verifier')) {
             if (!\local_sitefont\unlock_verifier::is_unlocked()) {
-                return ''; // Plugin not unlocked - don't apply font styling
+                return ''; // Plugin not unlocked - don't apply font styling.
             }
         }
 
@@ -118,7 +116,7 @@ if (!class_exists('\core\hook\output\before_standard_head_html_generation')) {
             'Source Sans Pro' => 'Source+Sans+Pro:wght@300;400;600;700',
             'Nunito' => 'Nunito:wght@300;400;500;600;700',
             'Raleway' => 'Raleway:wght@300;400;500;600;700',
-            'Work Sans' => 'Work+Sans:wght@300;400;500;600;700'
+            'Work Sans' => 'Work+Sans:wght@300;400;500;600;700',
         ];
 
         foreach ($fontmap as $name => $spec) {

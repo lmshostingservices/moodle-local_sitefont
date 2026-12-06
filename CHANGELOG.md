@@ -1,3 +1,10 @@
+## [1.0.21] - 2026-12-06
+
+### Fixed
+- The locked message said the plugin needed 1000 AI credits and pointed to an "AI Grader dashboard". It now gives the real price, a one-time unlock of 50 LMS Labs credits, and says where to enter the Site ID and API key.
+- The plugin now unlocks itself when the site has 50 credits (it waited for 1000 before).
+- A locked site no longer asks lms-labs.com on every page load; the answer is kept for five minutes, and the plugin's settings page always checks afresh.
+
 ## [v1.0.20] - 2026-08-29
 
 ### Changed

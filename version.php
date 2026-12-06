@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_sitefont';
-$plugin->version   = 2026082901;
-$plugin->requires  = 2022041900; // Moodle 4.0+
-$plugin->supported = [400, 500]; // Moodle 4.0 to 5.x
+$plugin->version   = 2026120600;
+$plugin->requires  = 2022041900; // Moodle 4.0+.
+$plugin->supported = [400, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.20'; // RELEASE RECOVERY: Republished the reviewed authoritative source under a new immutable tag because the historical tag contained a different source tree. No functional changes.
+$plugin->release   = '1.0.21';

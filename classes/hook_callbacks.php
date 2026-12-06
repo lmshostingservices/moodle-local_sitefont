@@ -24,8 +24,13 @@
 
 namespace local_sitefont;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Hook callbacks.
+ *
+ * @package    local_sitefont
+ * @copyright  2025 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class hook_callbacks {
     /**
      * Callback for the before_standard_head_html_generation hook (Moodle 4.4+).
@@ -120,7 +125,7 @@ class hook_callbacks {
             'Source Sans Pro' => 'Source+Sans+Pro:wght@300;400;600;700',
             'Nunito' => 'Nunito:wght@300;400;500;600;700',
             'Raleway' => 'Raleway:wght@300;400;500;600;700',
-            'Work Sans' => 'Work+Sans:wght@300;400;500;600;700'
+            'Work Sans' => 'Work+Sans:wght@300;400;500;600;700',
         ];
 
         foreach ($fontmap as $name => $spec) {

@@ -25,53 +25,47 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-
-    // Check unlock status - only show notification when viewing THIS settings page
-    $islocked = false;
-    if (class_exists('\local_sitefont\\unlock_verifier')) {
-        if (!\local_sitefont\unlock_verifier::is_unlocked()) {
-            $islocked = true;
-            // Only show warning when user is actually viewing this plugin's settings page
-            $currentsection = optional_param('section', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-            if ($currentsection === 'local_sitefont') {
-                \core\notification::warning(get_string('unlock_required', 'local_sitefont'));
-            }
-        }
-    }
-
     $settings = new admin_settingpage(
         'local_sitefont',
         get_string('pluginname', 'local_sitefont')
     );
 
-    // Check if Central Config plugin is installed (provides site-wide credentials)
+    // LMS Labs licence: say so on this plugin's own settings page while it is locked.
+    if ($ADMIN->fulltree && optional_param('section', '', PARAM_ALPHANUMEXT) === 'local_sitefont') {
+        if (!\local_sitefont\unlock_verifier::is_unlocked(true)) {
+            \local_sitefont\unlock_verifier::show_unlock_notice();
+        }
+    }
+
+    // Check if Central Config plugin is installed (provides site-wide credentials).
     $centralconfiginstalled = file_exists($CFG->dirroot . '/local/aiconfig/version.php');
-    
-    // API Credentials heading
+    $fallback = $centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_sitefont') : '';
+
+    // API Credentials heading.
     $settings->add(new admin_setting_heading(
         'local_sitefont/apicredentials',
         get_string('apicredentials', 'local_sitefont'),
         get_string('apicredentials_desc', 'local_sitefont')
     ));
-    
-    // Site ID (fallback if Central Config not installed)
+
+    // Site ID (fallback if Central Config not installed).
     $settings->add(new admin_setting_configtext(
         'local_sitefont/siteid',
         get_string('siteid', 'local_sitefont'),
-        get_string('siteid_desc', 'local_sitefont') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_sitefont') : ''),
+        get_string('siteid_desc', 'local_sitefont') . $fallback,
         '',
         PARAM_TEXT
     ));
-    
-    // API Key (fallback if Central Config not installed)
+
+    // API Key (fallback if Central Config not installed).
     $settings->add(new admin_setting_configpasswordunmask(
         'local_sitefont/apikey',
         get_string('apikey', 'local_sitefont'),
-        get_string('apikey_desc', 'local_sitefont') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_sitefont') : ''),
+        get_string('apikey_desc', 'local_sitefont') . $fallback,
         ''
     ));
-    
-    // Font Settings heading
+
+    // Font Settings heading.
     $settings->add(new admin_setting_heading(
         'local_sitefont/fontsettings',
         get_string('fontsettings', 'local_sitefont'),
@@ -94,7 +88,7 @@ if ($hassiteconfig) {
             "'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif" => 'Nunito',
             "'Raleway', system-ui, -apple-system, BlinkMacSystemFont, sans-serif" => 'Raleway',
             "'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif" => 'Work Sans',
-            "system-ui, -apple-system, BlinkMacSystemFont, sans-serif" => 'System default'
+            "system-ui, -apple-system, BlinkMacSystemFont, sans-serif" => 'System default',
         ]
     ));
 
@@ -109,7 +103,7 @@ if ($hassiteconfig) {
             '14px' => '14px (small)',
             '15px' => '15px',
             '16px' => '16px (default)',
-            '18px' => '18px (large)'
+            '18px' => '18px (large)',
         ]
     ));
 
@@ -121,7 +115,7 @@ if ($hassiteconfig) {
         [
             '300' => '300 (light)',
             '400' => '400 (normal)',
-            '500' => '500 (medium)'
+            '500' => '500 (medium)',
         ]
     ));
 
@@ -133,7 +127,7 @@ if ($hassiteconfig) {
         [
             '500' => '500 (medium)',
             '600' => '600 (semi-bold)',
-            '700' => '700 (bold)'
+            '700' => '700 (bold)',
         ]
     ));
 
@@ -146,7 +140,7 @@ if ($hassiteconfig) {
             '1.0' => 'Normal (1.0x)',
             '1.1' => 'Slightly larger (1.1x)',
             '1.2' => 'Large (1.2x)',
-            '1.3' => 'Extra large (1.3x)'
+            '1.3' => 'Extra large (1.3x)',
         ]
     ));
 
@@ -160,7 +154,7 @@ if ($hassiteconfig) {
             '1.4' => '1.4',
             '1.5' => '1.5 (default)',
             '1.6' => '1.6',
-            '1.7' => '1.7 (relaxed)'
+            '1.7' => '1.7 (relaxed)',
         ]
     ));
 
