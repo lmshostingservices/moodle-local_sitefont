@@ -3,6 +3,8 @@
 ### Fixed
 - The locked message said the plugin needed 1000 AI credits and pointed to an "AI Grader dashboard". It now gives the real price, a one-time unlock of 50 LMS Labs credits, and says where to enter the Site ID and API key.
 - The plugin now unlocks itself when the site has 50 credits (it waited for 1000 before).
+- On Moodle 4.4 and later the chosen font was applied even while the plugin was locked. The licence check now applies on every Moodle version.
+- A locked site could lose its theme's font: Moodle loaded the plugin's font rules on every page even though the font settings were only set once unlocked. The rules now load only while the plugin is unlocked.
 - A locked site no longer asks lms-labs.com on every page load; the answer is kept for five minutes, and the plugin's settings page always checks afresh.
 
 ## [v1.0.20] - 2026-08-29
