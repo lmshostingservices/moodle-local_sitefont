@@ -20,7 +20,7 @@
  * For Moodle 4.4+ which uses the new hook system.
  *
  * @package    local_sitefont
- * @copyright  2025 AI Grader
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

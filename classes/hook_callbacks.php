@@ -18,7 +18,7 @@
  * Hook callbacks for Change Site Font plugin.
  *
  * @package    local_sitefont
- * @copyright  2025 AI Grader
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -52,7 +52,14 @@ class hook_callbacks {
      * @return string HTML to inject into head
      */
     public static function get_font_output(): string {
-        global $CFG;
+        global $PAGE;
+
+        // The fonts apply only while the plugin is unlocked for this site (LMS Labs licence).
+        if (!unlock_verifier::is_unlocked()) {
+            return '';
+        }
+        // The plugin's styles.css is scoped to this body class, so a locked site keeps its theme's fonts.
+        $PAGE->add_body_class('local-sitefont');
 
         $font = get_config('local_sitefont', 'font_family');
         if (empty($font)) {
@@ -103,7 +110,6 @@ class hook_callbacks {
         ";
 
         $output .= '<style>' . $css . '</style>' . "\n";
-        $output .= '<link rel="stylesheet" href="' . $CFG->wwwroot . '/local/sitefont/styles.css">' . "\n";
 
         return $output;
     }
