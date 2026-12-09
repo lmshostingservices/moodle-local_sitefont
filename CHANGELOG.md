@@ -1,3 +1,8 @@
+## [1.0.22] - 2026-12-09
+
+### Fixed
+- Privacy: the plugin now declares that visitors' browsers load Google fonts from Google Fonts, and that the unlock check talks to LMS Labs. It still stores no personal data.
+
 ## [1.0.21] - 2026-12-06
 
 ### Fixed
