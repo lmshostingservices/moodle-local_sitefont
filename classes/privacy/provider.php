@@ -25,6 +25,10 @@
 namespace local_sitefont\privacy;
 
 use core_privacy\local\metadata\collection;
+use core_privacy\local\request\approved_contextlist;
+use core_privacy\local\request\approved_userlist;
+use core_privacy\local\request\contextlist;
+use core_privacy\local\request\userlist;
 
 /**
  * Privacy provider: no personal data is stored; Google Fonts and the LMS Labs unlock check are outside services.
@@ -33,7 +37,10 @@ use core_privacy\local\metadata\collection;
  * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     /**
      * Describe the outside services this plugin uses.
      *
@@ -48,5 +55,55 @@ class provider implements \core_privacy\local\metadata\provider {
             'siteid' => 'privacy:metadata:lmslabs:siteid',
         ], 'privacy:metadata:lmslabs');
         return $collection;
+    }
+
+    /**
+     * No user data is stored, so no contexts hold data for a user.
+     *
+     * @param int $userid The user ID.
+     * @return contextlist
+     */
+    public static function get_contexts_for_userid(int $userid): contextlist {
+        return new contextlist();
+    }
+
+    /**
+     * No user data is stored, so no users are added.
+     *
+     * @param userlist $userlist The userlist to fill.
+     */
+    public static function get_users_in_context(userlist $userlist) {
+    }
+
+    /**
+     * No user data is stored, so there is nothing to export.
+     *
+     * @param approved_contextlist $contextlist The approved contexts.
+     */
+    public static function export_user_data(approved_contextlist $contextlist) {
+    }
+
+    /**
+     * No user data is stored, so there is nothing to delete.
+     *
+     * @param \context $context The context.
+     */
+    public static function delete_data_for_all_users_in_context(\context $context) {
+    }
+
+    /**
+     * No user data is stored, so there is nothing to delete.
+     *
+     * @param approved_contextlist $contextlist The approved contexts.
+     */
+    public static function delete_data_for_user(approved_contextlist $contextlist) {
+    }
+
+    /**
+     * No user data is stored, so there is nothing to delete.
+     *
+     * @param approved_userlist $userlist The approved users.
+     */
+    public static function delete_data_for_users(approved_userlist $userlist) {
     }
 }

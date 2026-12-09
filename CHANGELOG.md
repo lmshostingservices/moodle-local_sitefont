@@ -1,6 +1,7 @@
 ## [1.0.22] - 2026-12-09
 
 ### Fixed
+- Privacy provider now also implements the request provider (export and delete do nothing, as no personal data is stored), as the lms-labs.com store requires.
 - Privacy: the plugin now declares that visitors' browsers load Google fonts from Google Fonts, and that the unlock check talks to LMS Labs. It still stores no personal data.
 
 ## [1.0.21] - 2026-12-06
